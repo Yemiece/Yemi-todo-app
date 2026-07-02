@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Daily Activities</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <header class="app-header">
+      <h1 class="app-title">My Daily Activities</h1>
+      <p class="app-subtitle">Plan your day. Track your progress. Get it done.</p>
+    </header>
+
+    <!-- ===== TASK FORM ===== -->
+    <section class="form-card">
+      <h2 class="section-title">Task</h2>
+
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+
+         <div class="form-group full-width">
+          <label for="title">Title</label>
+          <textarea id="taskDescription" rows="1" placeholder="e.g Stakeholder's Meeting" required></textarea>
+          <span id="wordCount" class="word-count">0 / 20 words</span>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="taskDescription">Description <span class="hint">(max 50 words)</span></label>
+          <textarea id="taskDescription" rows="3" placeholder="Describe the task to be done..." required></textarea>
+          <span id="wordCount" class="word-count">0 / 50 words</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dueDate">Due Date</label>
+            <input type="date" id="dueDate" required>
+          </div>
+
+          <div class="form-group">
+            <label for="dueTime">Due Time</label>
+            <input type="time" id="dueTime" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="priority">Priority</label>
+            <select id="priority" required>
+              <option value="" disabled selected>Select priority</option>
+              <option value="Very Important">Very Important</option>
+              <option value="Important">Important</option>
+              <option value="Less Important">Less Important</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" required>
+              <option value="Pending">Pending ⏳</option>
+              <option value="Completed">Completed ✅</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">Add Task</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="display:none;">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== TASK TABLE ===== -->
+    <section class="table-card">
+      <div class="table-card-header">
+        <h2 class="section-title">Task List</h2>
+        <button id="printBtn" class="btn btn-print">🖨️ Print</button>
+      </div>
+
+      <div class="table-scroll">
+        <table id="taskTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Task</th>
+              <th>Due Date</th>
+              <th>Due Time</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th class="no-print">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="taskTableBody">
+            <!-- Rows injected by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <p id="emptyMessage" class="empty-message">No tasks yet. Add your first task above!</p>
+    </section>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
